@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://millionaires-library.ru/sitemap.xml
+

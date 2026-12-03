@@ -1,0 +1,299 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #0f172a;
+  background-color: #f8fafc;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: #f1f5f9;
+  /* Манъ кардани копироват кардани матнҳо барои эҳсоси мобилӣ */
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* Hide scrollbar for horizontal scroll */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Иҷозат додани копироват кардан барои input-ҳо ва textarea-ҳо */
+input,
+textarea,
+[contenteditable="true"] {
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  -ms-user-select: text;
+  user-select: text;
+}
+
+/* Манъ кардани копироват кардан барои кнопкаҳо ва дигар элементҳо */
+button,
+a,
+img,
+svg {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Манъ кардани копироват кардан дар мобил */
+@media (max-width: 768px) {
+  * {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  /* Иҷозат додани копироват кардан танҳо барои input-ҳо */
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  input[type="tel"],
+  input[type="search"],
+  textarea,
+  [contenteditable="true"] {
+    -webkit-user-select: text;
+    -moz-user-select: text;
+    -ms-user-select: text;
+    user-select: text;
+  }
+}
+
+/* Marquee animation барои матнҳои дароз */
+.marquee-container {
+  overflow: hidden;
+  white-space: nowrap;
+  position: relative;
+}
+
+.marquee-content {
+  display: inline-block;
+  animation: marquee 15s linear infinite;
+}
+
+.marquee-content:hover {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* Агар матн аз паҳноии мавҷуд зиёд набошад, animation-ро манъ кунед */
+.marquee-container:not(.needs-marquee) .marquee-content {
+  animation: none;
+}
+
+/* Fade in animations */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.6s ease-out forwards;
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.8s ease-out forwards;
+  opacity: 0;
+}
+
+/* EPUB.js Styles */
+.epub-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: white;
+}
+
+/* Mobile click overlays for EPUB navigation */
+@media (max-width: 768px) {
+  .epub-container {
+    position: relative;
+  }
+  
+  .epub-container iframe {
+    pointer-events: auto;
+  }
+}
+
+/* Ensure click overlays work in fullscreen mode */
+.epub-container {
+  position: relative;
+}
+
+.epub-container iframe {
+  pointer-events: auto;
+  z-index: 1;
+}
+
+/* Hide mobile browser UI (address bar, navigation bar) when EPUB viewer is open */
+@media (max-width: 768px) {
+  /* Hide browser UI elements */
+  body:has(.epub-container) {
+    /* Prevent address bar from showing */
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+  
+  /* Hide navigation bar on mobile */
+  @supports (-webkit-touch-callout: none) {
+    body:has(.epub-container) {
+      /* iOS Safari */
+      height: -webkit-fill-available;
+    }
+  }
+  
+  /* Prevent pull-to-refresh */
+  body:has(.epub-container) {
+    overscroll-behavior-y: none;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+.epub-container > div {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.epub-container iframe {
+  border: none !important;
+  width: 100% !important;
+  height: 100% !important;
+  background: white;
+}
+
+/* EPUB.js rendition styles */
+.epub-view {
+  background: white;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+/* EPUB.js iframe and content styles */
+.epub-container iframe {
+  display: block !important;
+  visibility: visible !important;
+}
+
+.epub-container .epub-view {
+  display: block !important;
+  visibility: visible !important;
+}
+
+/* Fix for EPUB.js rendering */
+.epub-container > div {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* PDF Viewer Styles */
+.pdf-page-night {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+.pdf-page-night img {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+/* Telegram Mini App - Padding ва ранги фон барои header-ҳо */
+body.telegram-webapp {
+  background-color: #0f172a !important; /* slate-950 - ҳамон ранги фони HomePage */
+}
+
+@media (max-width: 768px) {
+  body.telegram-webapp {
+    padding-top: env(safe-area-inset-top, 0px);
+    background-color: #0f172a !important; /* slate-950 - ҳамон ранги фони HomePage */
+  }
+  
+  /* Илова кардани padding-top барои header-ҳои sticky дар Telegram Mini App */
+  body.telegram-webapp .telegram-header {
+    padding-top: calc(env(safe-area-inset-top, 0px) + 1rem);
+    margin-top: env(safe-area-inset-top, 0px);
+  }
+  
+  /* Барои header-ҳое, ки дар боло ҷойгиранд */
+  body.telegram-webapp .telegram-header > div {
+    padding-top: 0;
+  }
+}
+
+/* Prevent text selection in PDF viewer */
+.react-pdf__Page {
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  -moz-user-select: none !important;
+  -ms-user-select: none !important;
+}
+
+.react-pdf__Page__textContent,
+.react-pdf__Page__textContent span {
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  -moz-user-select: none !important;
+  -ms-user-select: none !important;
+  cursor: default !important;
+}
+
+.react-pdf__Page__annotations {
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  -moz-user-select: none !important;
+  -ms-user-select: none !important;
+}
+
+/* Disable right-click context menu globally in PDF viewer */
+body:has(.react-pdf__Page) {
+  -webkit-touch-callout: none !important;
+}

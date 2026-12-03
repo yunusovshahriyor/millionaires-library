@@ -1,0 +1,419 @@
+{
+  "Books": {
+    "book-001": {
+      "id": "book-001",
+      "bookName": "Падари сарватманд, падари камбағал",
+      "authorName": "Роберт Киосаки",
+      "bookImage": "https://firebasestorage.googleapis.com/v0/b/your-project.appspot.com/o/books%2Frich-dad.jpg?alt=media",
+      "demoPdfUrl": "https://firebasestorage.googleapis.com/v0/b/your-project.appspot.com/o/books%2Frich-dad-demo.pdf?alt=media",
+      "fullPdfUrl": "https://firebasestorage.googleapis.com/v0/b/your-project.appspot.com/o/books%2Frich-dad-full.pdf?alt=media",
+      "categoryName": "Молиявӣ",
+      "type": "PDF",
+      "description": "Дастури классикӣ оид ба саводи молиявӣ ва сохтани дороиҳо барои соҳибкорон ва коргарони замони нав. Ин китоб ба шумо меомӯзад, ки чӣ тавр пул кор кунад ва чӣ тавр сарватро зиёд кунед.",
+      "language": "tg",
+      "price": 25.00,
+      "textDiscount": "-30% барои обуначиён",
+      "rating": 4.9,
+      "readers": 15600,
+      "numSale": 15600,
+      "downloads": 9800,
+      "updatedAt": "2024-10-01T00:00:00Z",
+      "createdAt": "2024-01-15T00:00:00Z",
+      "isActive": true,
+      "isFeatured": true,
+      "tags": ["инвеститсия", "молия", "саводи молиявӣ", "соҳибкорӣ"],
+      "pageCount": 336,
+      "publisher": "Китобхонаи Миллионер",
+      "isbn": "978-0-123456-78-9",
+      "yearPublished": 2024
+    },
+    "book-002": {
+      "id": "book-002",
+      "bookName": "Одатҳои атомӣ",
+      "authorName": "Ҷеймс Клир",
+      "bookImage": "https://firebasestorage.googleapis.com/v0/b/your-project.appspot.com/o/books%2Fatomic-habits.jpg?alt=media",
+      "demoPdfUrl": "https://firebasestorage.googleapis.com/v0/b/your-project.appspot.com/o/books%2Fatomic-habits-demo.pdf?alt=media",
+      "fullPdfUrl": "https://firebasestorage.googleapis.com/v0/b/your-project.appspot.com/o/books%2Fatomic-habits-full.pdf?alt=media",
+      "categoryName": "Рушди шахсӣ",
+      "type": "PDF",
+      "description": "Системае барои сохтани одатҳои қавӣ ва шикастани одатҳои бад бо қадамҳои хурд ва устувор. Ин китоб ба шумо меомӯзад, ки чӣ тавр тағиротҳои хурд метавонанд натиҷаҳои калон биёранд.",
+      "language": "ru",
+      "price": 18.00,
+      "rating": 4.8,
+      "readers": 8700,
+      "numSale": 8700,
+      "downloads": 6200,
+      "updatedAt": "2024-09-12T00:00:00Z",
+      "createdAt": "2024-02-20T00:00:00Z",
+      "isActive": true,
+      "isFeatured": false,
+      "tags": ["одатҳо", "тарбия", "интизом", "рушди шахсӣ"],
+      "pageCount": 320,
+      "publisher": "Китобхонаи Миллионер",
+      "isbn": "978-0-123456-79-6",
+      "yearPublished": 2024
+    },
+    "book-003": {
+      "id": "book-003",
+      "bookName": "Шохзодаи хурдакак",
+      "authorName": "Антуан де Сент-Экзюпери",
+      "bookImage": "https://firebasestorage.googleapis.com/v0/b/your-project.appspot.com/o/books%2Flittle-prince.jpg?alt=media",
+      "demoPdfUrl": "https://firebasestorage.googleapis.com/v0/b/your-project.appspot.com/o/books%2Flittle-prince-demo.pdf?alt=media",
+      "fullPdfUrl": "https://firebasestorage.googleapis.com/v0/b/your-project.appspot.com/o/books%2Flittle-prince-full.pdf?alt=media",
+      "categoryName": "Бачагона",
+      "type": "PDF",
+      "description": "Ҳикояи классикии адабиёти бачагона, ки дар бораи муҳаббат, дӯстӣ ва маънои ҳаёт сухан меравад. Ин китоб барои калонсолон ва кӯдакон ҷолиб аст.",
+      "language": "tg",
+      "price": 10.00,
+      "rating": 5.0,
+      "readers": 14200,
+      "numSale": 14200,
+      "downloads": 8900,
+      "updatedAt": "2024-08-25T00:00:00Z",
+      "createdAt": "2024-03-10T00:00:00Z",
+      "isActive": true,
+      "isFeatured": true,
+      "tags": ["адабиёт", "бачагона", "классик", "философия"],
+      "pageCount": 96,
+      "publisher": "Китобхонаи Миллионер",
+      "isbn": "978-0-123456-80-3",
+      "yearPublished": 2024
+    }
+  },
+  "Users": {
+    "user-001": {
+      "id": "user-001",
+      "email": "user1@example.com",
+      "displayName": "Али Алиев",
+      "photoURL": "https://firebasestorage.googleapis.com/v0/b/your-project.appspot.com/o/users%2Fuser1.jpg?alt=media",
+      "phoneNumber": "+992901234567",
+      "createdAt": "2024-01-10T00:00:00Z",
+      "lastLoginAt": "2024-12-15T10:30:00Z",
+      "isActive": true,
+      "isPremium": false,
+      "savedBooks": ["book-001", "book-003"],
+      "purchasedBooks": ["book-001"],
+      "readingProgress": {
+        "book-001": {
+          "currentPage": 45,
+          "totalPages": 336,
+          "lastReadAt": "2024-12-14T15:20:00Z",
+          "bookmarks": [12, 45, 89],
+          "highlights": []
+        }
+      },
+      "preferences": {
+        "language": "tg",
+        "theme": "dark",
+        "notifications": true
+      },
+      "statistics": {
+        "totalBooksRead": 1,
+        "totalPagesRead": 45,
+        "totalTimeSpent": 3600
+      }
+    },
+    "user-002": {
+      "id": "user-002",
+      "email": "user2@example.com",
+      "displayName": "Мария Петрова",
+      "photoURL": "https://firebasestorage.googleapis.com/v0/b/your-project.appspot.com/o/users%2Fuser2.jpg?alt=media",
+      "phoneNumber": "+992901234568",
+      "createdAt": "2024-02-15T00:00:00Z",
+      "lastLoginAt": "2024-12-15T09:15:00Z",
+      "isActive": true,
+      "isPremium": true,
+      "savedBooks": ["book-001", "book-002", "book-003"],
+      "purchasedBooks": ["book-001", "book-002"],
+      "readingProgress": {
+        "book-001": {
+          "currentPage": 120,
+          "totalPages": 336,
+          "lastReadAt": "2024-12-15T08:30:00Z",
+          "bookmarks": [12, 45, 89, 120],
+          "highlights": []
+        },
+        "book-002": {
+          "currentPage": 50,
+          "totalPages": 320,
+          "lastReadAt": "2024-12-14T20:00:00Z",
+          "bookmarks": [25, 50],
+          "highlights": []
+        }
+      },
+      "preferences": {
+        "language": "ru",
+        "theme": "dark",
+        "notifications": true
+      },
+      "statistics": {
+        "totalBooksRead": 2,
+        "totalPagesRead": 170,
+        "totalTimeSpent": 7200
+      }
+    }
+  },
+  "Categories": {
+    "cat-001": {
+      "id": "cat-001",
+      "name": "Молиявӣ",
+      "nameEn": "Finance",
+      "nameRu": "Финансы",
+      "description": "Китобҳо оид ба саводи молиявӣ, инвеститсия ва идораи пул",
+      "icon": "💰",
+      "count": 45,
+      "isActive": true,
+      "order": 1,
+      "color": "from-purple-500 to-purple-700"
+    },
+    "cat-002": {
+      "id": "cat-002",
+      "name": "Рушди шахсӣ",
+      "nameEn": "Personal Development",
+      "nameRu": "Саморазвитие",
+      "description": "Китобҳо оид ба рушди шахсӣ, одатҳо ва муваффақият",
+      "icon": "📈",
+      "count": 38,
+      "isActive": true,
+      "order": 2,
+      "color": "from-blue-500 to-blue-700"
+    },
+    "cat-003": {
+      "id": "cat-003",
+      "name": "Бизнес",
+      "nameEn": "Business",
+      "nameRu": "Бизнес",
+      "description": "Китобҳо оид ба соҳибкорӣ, тиҷорат ва идораи бизнес",
+      "icon": "💼",
+      "count": 52,
+      "isActive": true,
+      "order": 3,
+      "color": "from-green-500 to-green-700"
+    },
+    "cat-004": {
+      "id": "cat-004",
+      "name": "Адабиёт",
+      "nameEn": "Literature",
+      "nameRu": "Литература",
+      "description": "Адабиёти классикӣ ва муосир",
+      "icon": "📚",
+      "count": 67,
+      "isActive": true,
+      "order": 4,
+      "color": "from-yellow-500 to-yellow-700"
+    },
+    "cat-005": {
+      "id": "cat-005",
+      "name": "Бачагона",
+      "nameEn": "Children",
+      "nameRu": "Детская",
+      "description": "Китобҳои бачагона ва ҷавонон",
+      "icon": "🎈",
+      "count": 28,
+      "isActive": true,
+      "order": 5,
+      "color": "from-pink-500 to-pink-700"
+    }
+  },
+  "Orders": {
+    "order-001": {
+      "id": "order-001",
+      "userId": "user-001",
+      "books": [
+        {
+          "bookId": "book-001",
+          "price": 25.00,
+          "discount": 0
+        }
+      ],
+      "totalAmount": 25.00,
+      "discountAmount": 0,
+      "finalAmount": 25.00,
+      "status": "completed",
+      "paymentMethod": "card",
+      "createdAt": "2024-12-10T14:30:00Z",
+      "completedAt": "2024-12-10T14:35:00Z"
+    },
+    "order-002": {
+      "id": "order-002",
+      "userId": "user-002",
+      "books": [
+        {
+          "bookId": "book-001",
+          "price": 25.00,
+          "discount": 7.50
+        },
+        {
+          "bookId": "book-002",
+          "price": 18.00,
+          "discount": 0
+        }
+      ],
+      "totalAmount": 43.00,
+      "discountAmount": 7.50,
+      "finalAmount": 35.50,
+      "status": "completed",
+      "paymentMethod": "premium",
+      "createdAt": "2024-12-12T10:15:00Z",
+      "completedAt": "2024-12-12T10:20:00Z"
+    }
+  },
+  "Reviews": {
+    "review-001": {
+      "id": "review-001",
+      "bookId": "book-001",
+      "userId": "user-001",
+      "userName": "Али Алиев",
+      "userAvatar": "https://firebasestorage.googleapis.com/v0/b/your-project.appspot.com/o/users%2Fuser1.jpg?alt=media",
+      "rating": 5,
+      "comment": "Китоби аҷибе! Ман чизҳои зиёде омӯхтам. Тавсия медиҳам.",
+      "createdAt": "2024-12-11T16:45:00Z",
+      "isVerified": true,
+      "likes": 12,
+      "dislikes": 0
+    },
+    "review-002": {
+      "id": "review-002",
+      "bookId": "book-001",
+      "userId": "user-002",
+      "userName": "Мария Петрова",
+      "userAvatar": "https://firebasestorage.googleapis.com/v0/b/your-project.appspot.com/o/users%2Fuser2.jpg?alt=media",
+      "rating": 4,
+      "comment": "Китоби хуб аст, аммо барои оғози кор беҳтар аст.",
+      "createdAt": "2024-12-13T09:20:00Z",
+      "isVerified": true,
+      "likes": 8,
+      "dislikes": 1
+    },
+    "review-003": {
+      "id": "review-003",
+      "bookId": "book-003",
+      "userId": "user-001",
+      "userName": "Али Алиев",
+      "userAvatar": "https://firebasestorage.googleapis.com/v0/b/your-project.appspot.com/o/users%2Fuser1.jpg?alt=media",
+      "rating": 5,
+      "comment": "Китоби классикӣ ва зебо. Барои ҳама синну сол муфид аст.",
+      "createdAt": "2024-12-14T11:30:00Z",
+      "isVerified": true,
+      "likes": 15,
+      "dislikes": 0
+    }
+  },
+  "Notifications": {
+    "notif-001": {
+      "id": "notif-001",
+      "userId": "user-001",
+      "type": "new_book",
+      "title": "Китоби нав",
+      "message": "Китоби нави 'Одатҳои атомӣ' дастрас шуд",
+      "bookId": "book-002",
+      "isRead": false,
+      "createdAt": "2024-12-10T08:00:00Z"
+    },
+    "notif-002": {
+      "id": "notif-002",
+      "userId": "user-001",
+      "type": "discount",
+      "title": "Тахфиф",
+      "message": "30% тахфиф барои китобҳои категорияи 'Молиявӣ'",
+      "categoryId": "cat-001",
+      "isRead": false,
+      "createdAt": "2024-12-12T10:00:00Z"
+    },
+    "notif-003": {
+      "id": "notif-003",
+      "userId": "user-002",
+      "type": "review",
+      "title": "Шарҳи нав",
+      "message": "Шарҳи нав барои китоби 'Падари сарватманд' илова шуд",
+      "bookId": "book-001",
+      "reviewId": "review-002",
+      "isRead": true,
+      "createdAt": "2024-12-13T09:25:00Z"
+    }
+  },
+  "Settings": {
+    "app": {
+      "version": "1.2.6",
+      "maintenanceMode": false,
+      "minAppVersion": "1.0.0",
+      "supportedLanguages": ["tg", "ru", "en"],
+      "defaultLanguage": "tg",
+      "currency": "TJS",
+      "currencySymbol": "Сомонӣ"
+    },
+    "features": {
+      "audioBooks": true,
+      "pdfViewer": true,
+      "offlineReading": false,
+      "socialSharing": true,
+      "reviews": true,
+      "premium": true
+    },
+    "pricing": {
+      "premiumMonthly": 29.99,
+      "premiumYearly": 299.99,
+      "discountPercentage": 30,
+      "freeBooksLimit": 3
+    },
+    "content": {
+      "maxBookSize": 104857600,
+      "allowedFormats": ["pdf", "epub", "mp3", "m4a"],
+      "maxCoverSize": 5242880,
+      "allowedCoverFormats": ["jpg", "jpeg", "png", "webp"]
+    }
+  },
+  "Statistics": {
+    "global": {
+      "totalUsers": 52000,
+      "totalBooks": 640,
+      "totalOrders": 12500,
+      "totalRevenue": 312500.00,
+      "averageRating": 4.7,
+      "totalReviews": 8900,
+      "lastUpdated": "2024-12-15T12:00:00Z"
+    },
+    "books": {
+      "byCategory": {
+        "Молиявӣ": 45,
+        "Рушди шахсӣ": 38,
+        "Бизнес": 52,
+        "Адабиёт": 67,
+        "Бачагона": 28
+      },
+      "byLanguage": {
+        "tg": 280,
+        "ru": 250,
+        "en": 110
+      },
+      "mostPopular": [
+        {
+          "bookId": "book-001",
+          "title": "Падари сарватманд, падари камбағал",
+          "readers": 15600
+        },
+        {
+          "bookId": "book-003",
+          "title": "Шохзодаи хурдакак",
+          "readers": 14200
+        },
+        {
+          "bookId": "book-002",
+          "title": "Одатҳои атомӣ",
+          "readers": 8700
+        }
+      ]
+    },
+    "users": {
+      "byLanguage": {
+        "tg": 28000,
+        "ru": 18000,
+        "en": 6000
+      },
+      "premiumUsers": 8500,
+      "activeUsers": 42000,
+      "newUsersLastMonth": 3200
+    }
+  }
+}
+
