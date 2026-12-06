@@ -85,9 +85,9 @@ export const PDFViewer = ({
     ? (url.includes('alt=media') ? url : (url.includes('?') ? `${url}&alt=media` : `${url}?alt=media`))
     : url;
 
-  // Download PDF as blob to avoid CORS issues
+  // Download PDF into memory first (works for R2 and legacy Firebase URLs)
   useEffect(() => {
-    if (!preparedUrl || !preparedUrl.includes('firebasestorage.googleapis.com')) {
+    if (!preparedUrl) {
       setPdfData(null);
       return;
     }
