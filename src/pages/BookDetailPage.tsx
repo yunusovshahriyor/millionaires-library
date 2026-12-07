@@ -158,6 +158,8 @@ export const BookDetailPage = () => {
   // Санҷидани харида шудани китоб ё ройгон будани он
   const isFreeBook = book?.isFree || book?.price === 0;
   const isPurchased = user?.purchasedBooks?.includes(book?.id || '') || false;
+  // Дастрас: харида шуда ё ройгон (нарх 0)
+  const hasAccess = Boolean(isPurchased || isFreeBook);
 
   // Санҷидани забони китоб
   const isRussianBook = book?.language?.toLowerCase() === 'ru' || book?.language?.toLowerCase() === 'русский';
@@ -456,7 +458,7 @@ export const BookDetailPage = () => {
   }
 
   // Гирифтани URL: агар харида шуда бошад ё ройгон бошад, fullUrl, агар не - demoUrl (10%)
-  const fileUrl = isPurchased ? (book.fullUrl || book.demoUrl) : (book.demoUrl || book.fullUrl);
+  const fileUrl = hasAccess ? (book.fullUrl || book.demoUrl) : (book.demoUrl || book.fullUrl);
   const pdfUrl = book.format === 'pdf' && fileUrl ? fileUrl : null;
   const epubUrl = book.format === 'epub' && fileUrl ? fileUrl : null;
   const hasAudioContent = Boolean(book.hasAudio && book.audioChapters && book.audioChapters.length > 0);
@@ -507,7 +509,7 @@ export const BookDetailPage = () => {
           url={pdfUrl} 
           onClose={() => setShowPDF(false)}
           title={book.title}
-          isPurchased={isPurchased}
+          isPurchased={hasAccess}
           bookId={book.id}
           bookPrice={book.price}
           onPurchaseRequest={() => setShowPurchaseModal(true)}
@@ -520,7 +522,7 @@ export const BookDetailPage = () => {
           onClose={() => setShowEPUB(false)}
           title={book.title}
           author={book.author}
-          isPurchased={isPurchased}
+          isPurchased={hasAccess}
           bookId={book.id}
           bookPrice={book.price}
           onPurchaseRequest={() => setShowPurchaseModal(true)}
@@ -539,7 +541,7 @@ export const BookDetailPage = () => {
           onChapterChange={(newChapter) => {
             setSelectedChapter(newChapter);
           }}
-          isPurchased={isPurchased}
+          isPurchased={hasAccess}
         />
       )}
 
@@ -962,7 +964,7 @@ export const BookDetailPage = () => {
                   </div>
                   <div className="space-y-3">
                     {book.audioChapters.map((chapter) => {
-                      const isChapterAccessible = isPurchased || chapter.isFreePreview !== false;
+                      const isChapterAccessible = hasAccess || chapter.isFreePreview !== false;
                       return (
                       <div
                         key={chapter.id}
@@ -2088,7 +2090,7 @@ export const BookDetailPage = () => {
                         </div>
                         <div className="space-y-4">
                           {book.audioChapters.map((chapter) => {
-                            const isChapterAccessible = isPurchased || chapter.isFreePreview !== false;
+                            const isChapterAccessible = hasAccess || chapter.isFreePreview !== false;
                             return (
                             <div
                               key={chapter.id}
