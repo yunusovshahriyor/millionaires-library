@@ -26,7 +26,8 @@ jobs:
       - run: npm ci
 
       # Танҳо vite build: санҷиши типҳо (tsc) дар CI гузошта нашудааст
-      - run: npx vite build
+      # base=/ : дар Hosting панел аз решаи домен кор мекунад (vite.config.ts-и маҳаллӣ base=/admin-panel/ дорад)
+      - run: npx vite build --base=/
         env:
           VITE_FIREBASE_API_KEY: ${{ secrets.VITE_FIREBASE_API_KEY }}
           VITE_FIREBASE_AUTH_DOMAIN: ${{ secrets.VITE_FIREBASE_AUTH_DOMAIN }}
