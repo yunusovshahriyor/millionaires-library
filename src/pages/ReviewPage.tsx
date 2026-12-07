@@ -5,6 +5,7 @@ import { getTelegramUser } from '../services/telegramAuth';
 import { ref, push, get, query, orderByChild, limitToLast, update, remove } from 'firebase/database';
 import { realtimeDb, firebaseReady } from '../lib/firebase';
 import toast from 'react-hot-toast';
+import { useConfirm } from '../components/ConfirmDialog';
 import { 
   ArrowLeftIcon,
   StarIcon, 
@@ -46,6 +47,7 @@ interface Review {
 }
 
 export const ReviewPage = () => {
+  const confirm = useConfirm();
   const navigate = useNavigate();
   const { user } = useUserStore();
   const [positiveAspects, setPositiveAspects] = useState('');
@@ -523,7 +525,13 @@ export const ReviewPage = () => {
       return;
     }
 
-    const confirmed = window.confirm('Оё шумо мутмаин ҳастед, ки мехоҳед ин шарҳро нест кунед?');
+    const confirmed = await confirm({
+      title: 'Нест кардани шарҳ',
+      message: 'Оё шумо мутмаин ҳастед, ки мехоҳед ин шарҳро нест кунед?',
+      confirmText: 'Нест кардан',
+      cancelText: 'Бекор кардан',
+      variant: 'danger',
+    });
     if (!confirmed) {
       return;
     }

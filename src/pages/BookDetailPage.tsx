@@ -38,8 +38,10 @@ import {
 } from '@heroicons/react/24/solid';
 import classNames from 'classnames';
 import dayjs from 'dayjs';
+import { useConfirm } from '../components/ConfirmDialog';
 
 export const BookDetailPage = () => {
+  const confirm = useConfirm();
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const { user, toggleSaved } = useUserStore();
@@ -410,7 +412,13 @@ export const BookDetailPage = () => {
       return;
     }
 
-    const confirmed = window.confirm(translations.deleteConfirm);
+    const confirmed = await confirm({
+      title: isRussianBook ? 'Удаление отзыва' : 'Нест кардани шарҳ',
+      message: translations.deleteConfirm,
+      confirmText: isRussianBook ? 'Удалить' : 'Нест кардан',
+      cancelText: isRussianBook ? 'Отмена' : 'Бекор кардан',
+      variant: 'danger',
+    });
     if (!confirmed) {
       return;
     }

@@ -6,6 +6,7 @@ import { Toaster } from 'react-hot-toast';
 import App from './App.tsx';
 import { useUserStore } from './store/useUserStore';
 import { AudioPlayerProvider } from './contexts/AudioPlayerContext';
+import { ConfirmProvider } from './components/ConfirmDialog';
 import './index.css';
 
 const queryClient = new QueryClient();
@@ -195,7 +196,9 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
       <BrowserRouter>
         <AudioPlayerProvider>
           <AuthInitializer />
-          <App />
+          <ConfirmProvider>
+            <App />
+          </ConfirmProvider>
           <Toaster position="top-right" />
         </AudioPlayerProvider>
       </BrowserRouter>
