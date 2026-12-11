@@ -2,6 +2,7 @@
 // Library identifiers that were minified in the bundle are re-bound to their real npm exports here.
 /* eslint-disable */
 import './index.css';
+import { InstallAppRow as ML_InstallAppRow } from '../mobile/InstallAppRow.js';
 import * as E from 'react';
 import xr from 'react';
 import * as c from 'react/jsx-runtime';
@@ -15,7 +16,7 @@ import { getAuth as tX, createUserWithEmailAndPassword as OK, signInWithEmailAnd
 import { getDatabase as yJ, ref as Ze, get as At, set as eo, update as an, push as P1, remove as fM, query as Za, orderByChild as Qa, limitToLast as Xa, equalTo as pM } from 'firebase/database';
 import { getFirestore as QJ } from 'firebase/firestore';
 import { getStorage as dte, ref as hte, uploadBytes as cte, getDownloadURL as ute } from 'firebase/storage';
-import { ArrowLeftIcon as Ki, ArrowRightStartOnRectangleIcon as cS, ArrowRightIcon as uS, ArrowsPointingOutIcon as KL, BellIcon as l1, BookOpenIcon as Vd, BookmarkIcon as Du, BuildingOfficeIcon as hW, CameraIcon as fW, ChartBarIcon as mW, ChatBubbleLeftRightIcon as Wd, CheckCircleIcon as hS, ChevronDownIcon as dS, ChevronLeftIcon as wW, ChevronRightIcon as Zn, ChevronUpIcon as EW, ClipboardDocumentIcon as mc, Cog6ToothIcon as fS, CreditCardIcon as YL, CurrencyDollarIcon as kW, DocumentArrowDownIcon as RW, EllipsisVerticalIcon as XL, EnvelopeIcon as QL, EyeSlashIcon as pv, EyeIcon as La, FolderIcon as pS, GlobeAltIcon as MW, HandThumbDownIcon as mS, HandThumbUpIcon as gS, HeartIcon as Fo, HomeIcon as ZL, KeyIcon as c1, LanguageIcon as vS, ListBulletIcon as qW, LockClosedIcon as jI, MagnifyingGlassMinusIcon as xS, MagnifyingGlassPlusIcon as yS, MagnifyingGlassIcon as u1, MoonIcon as JL, MusicalNoteIcon as JW, PencilIcon as tH, PhoneIcon as sH, PlayIcon as n0, PlusIcon as xw, RectangleStackIcon as wS, ShareIcon as bS, ShieldCheckIcon as cH, ShoppingCartIcon as hH, SparklesIcon as jk, SpeakerWaveIcon as Bu, StarIcon as h1, SunIcon as eO, TrashIcon as vH, UserGroupIcon as _S, UserPlusIcon as wH, UserIcon as mv, UsersIcon as EH, XMarkIcon as ka } from '@heroicons/react/24/outline';
+import { InformationCircleIcon as Gw, ArrowLeftIcon as Ki, ArrowRightStartOnRectangleIcon as cS, ArrowRightIcon as uS, ArrowsPointingOutIcon as KL, BellIcon as l1, BookOpenIcon as Vd, BookmarkIcon as Du, BuildingOfficeIcon as hW, CameraIcon as fW, ChartBarIcon as mW, ChatBubbleLeftRightIcon as Wd, CheckCircleIcon as hS, ChevronDownIcon as dS, ChevronLeftIcon as wW, ChevronRightIcon as Zn, ChevronUpIcon as EW, ClipboardDocumentIcon as mc, Cog6ToothIcon as fS, CreditCardIcon as YL, CurrencyDollarIcon as kW, DocumentArrowDownIcon as RW, EllipsisVerticalIcon as XL, EnvelopeIcon as QL, EyeSlashIcon as pv, EyeIcon as La, FolderIcon as pS, GlobeAltIcon as MW, HandThumbDownIcon as mS, HandThumbUpIcon as gS, HeartIcon as Fo, HomeIcon as ZL, KeyIcon as c1, LanguageIcon as vS, ListBulletIcon as qW, LockClosedIcon as jI, MagnifyingGlassMinusIcon as xS, MagnifyingGlassPlusIcon as yS, MagnifyingGlassIcon as u1, MoonIcon as JL, MusicalNoteIcon as JW, PencilIcon as tH, PhoneIcon as sH, PlayIcon as n0, PlusIcon as xw, RectangleStackIcon as wS, ShareIcon as bS, ShieldCheckIcon as cH, ShoppingCartIcon as hH, SparklesIcon as jk, SpeakerWaveIcon as Bu, StarIcon as h1, SunIcon as eO, TrashIcon as vH, UserGroupIcon as _S, UserPlusIcon as wH, UserIcon as mv, UsersIcon as EH, XMarkIcon as ka } from '@heroicons/react/24/outline';
 
 // ---- helpers that the bundler had hoisted into the entry chunk ----
 var KB = Object.defineProperty;
@@ -56457,6 +56458,7 @@ const vp = Wo(rce),
                         c.jsx(Zn, { className: "h-5 w-5 text-slate-400" }),
                       ],
                     }),
+                    c.jsx(ML_InstallAppRow, {}),
                   ],
                 }),
                 c.jsx("div", {
@@ -56826,7 +56828,7 @@ const vp = Wo(rce),
                   }),
                   c.jsx("div", {
                     className: "space-y-2",
-                    children: y.map((b) => {
+                    children: [c.jsx(ML_InstallAppRow, {}, "ml-install"), ...y.map((b) => {
                       const x = b.icon;
                       return c.jsxs(
                         xt,
@@ -56844,7 +56846,7 @@ const vp = Wo(rce),
                         },
                         b.label,
                       );
-                    }),
+                    })],
                   }),
                 ],
               }),

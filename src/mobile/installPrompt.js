@@ -6,16 +6,16 @@ const DISMISS_DAYS = 7;
 const TEXT = {
   tj: {
     title: 'Китобхонаи Миллионер',
-    sub: 'Барномаро ба экрани асосӣ илова кунед',
-    install: 'Насб кардан',
-    iosSub: 'Тугмаи «Мубодила» {share}-ро пахш кунед, баъд «Ба экрани хона» {add}',
+    sub: 'Барнома ба экрани телефон',
+    install: 'Насб',
+    iosSub: '{share} Мубодила → «Ба экрани хона» {add}',
     ok: 'Фаҳмо',
   },
   ru: {
     title: 'Библиотека Миллионера',
-    sub: 'Установите приложение на главный экран',
+    sub: 'На главный экран телефона',
     install: 'Установить',
-    iosSub: 'Нажмите «Поделиться» {share}, затем «На экран «Домой»» {add}',
+    iosSub: '{share} Поделиться → «На экран «Домой»» {add}',
     ok: 'Понятно',
   },
 };
@@ -27,6 +27,16 @@ const ADD_ICON =
 
 let deferredPrompt = null;
 let banner = null;
+const listeners = new Set();
+const notify = () => listeners.forEach((fn) => fn());
+
+// Барои тугмаи профил: оё ҳоло насб кардан мумкин аст
+export const canInstall = () =>
+  !isStandalone() && !isTelegram() && !isCapacitor() && (!!deferredPrompt || isIOS());
+export function onInstallStateChange(fn) {
+  listeners.add(fn);
+  return () => listeners.delete(fn);
+}
 
 const lang = () => (localStorage.getItem('app_language') === 'tj' ? 'tj' : 'ru');
 const t = () => TEXT[lang()];
@@ -54,14 +64,15 @@ function hideBanner(remember) {
   setTimeout(() => el.remove(), 300);
 }
 
-function showBanner({ ios = false } = {}) {
+function showBanner({ ios = false, force = false } = {}) {
+  if (force && banner) hideBanner(false);
   if (banner || isStandalone() || isTelegram() || isCapacitor()) return;
   const tx = t();
   banner = document.createElement('div');
-  banner.className = 'ml-install';
+  banner.className = ios ? 'ml-install ml-install--ios' : 'ml-install';
   banner.setAttribute('role', 'dialog');
   banner.innerHTML = `
-    <img class="ml-install__icon" src="/icons/icon-192.png" alt="" />
+    <img class="ml-install__icon" src="/icons/logo-round@2x.png" alt="" />
     <div class="ml-install__text">
       <div class="ml-install__title">${tx.title}</div>
       <div class="ml-install__sub">${ios ? tx.iosSub.replace('{share}', SHARE_ICON).replace('{add}', ADD_ICON) : tx.sub}</div>
@@ -81,12 +92,13 @@ export async function installApp() {
   if (deferredPrompt) {
     const p = deferredPrompt;
     deferredPrompt = null;
+    notify();
     p.prompt();
     const { outcome } = await p.userChoice.catch(() => ({ outcome: 'dismissed' }));
     hideBanner(outcome !== 'accepted');
     return outcome === 'accepted';
   }
-  if (isIOS() && !isStandalone()) showBanner({ ios: true });
+  if (isIOS() && !isStandalone()) showBanner({ ios: true, force: true });
   return false;
 }
 
@@ -106,12 +118,14 @@ export function initInstall() {
   window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault();
     deferredPrompt = e;
+    notify();
     if (!recentlyDismissed()) setTimeout(() => showBanner(), 2500);
   });
 
   window.addEventListener('appinstalled', () => {
     deferredPrompt = null;
     hideBanner(false);
+    notify();
   });
 
   // iPhone/iPad: Safari тугмаи насб надорад — дастур нишон медиҳем
