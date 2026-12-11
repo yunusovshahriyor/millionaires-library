@@ -1,0 +1,60 @@
+# Деплойи худкори сайт ба Firebase Hosting.
+#  - Ҳар push ба бранчи кории Claude → суроғаи пешнамоиш (preview) барои тафтиш.
+#  - Ҳар push ба бранчи асосӣ → сайти асосӣ (live).
+# Талабот: дар GitHub → Settings → Secrets and variables → Actions
+# сирри FIREBASE_SERVICE_ACCOUNT (JSON-и service account-и Firebase) илова шавад.
+name: Deploy to Firebase Hosting
+
+on:
+  push:
+    branches:
+      - claude/firebase-files-download-8ai130   # бранчи асосӣ → live
+      - "ccr-*"                                  # бранчҳои корӣ → preview
+      - "claude/**"
+  workflow_dispatch:
+
+concurrency:
+  group: firebase-deploy-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npm run build
+
+      - name: Deploy live (бранчи асосӣ)
+        if: github.ref_name == github.event.repository.default_branch
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          projectId: millionaire-s-library-b6e68
+          channelId: live
+
+      - name: Deploy preview (бранчи корӣ)
+        id: preview
+        if: github.ref_name != github.event.repository.default_branch
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          projectId: millionaire-s-library-b6e68
+          channelId: preview
+          expires: 30d
+
+      - name: Суроғаи пешнамоиш
+        if: steps.preview.outcome == 'success'
+        run: |
+          echo "### Пешнамоиш: ${{ steps.preview.outputs.details_url }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "Preview URL: ${{ steps.preview.outputs.details_url }}"
