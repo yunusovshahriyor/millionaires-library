@@ -1,0 +1,128 @@
+/* Намуди барномаи мобилӣ барои версияи мобилии сайт */
+
+html,
+body {
+  background-color: #020617; /* slate-950 */
+  /* Навсозии худи браузер (pull-to-refresh) ва "резина"-и скроллро хомӯш мекунад */
+  overscroll-behavior-y: none;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (max-width: 767px) {
+  body {
+    touch-action: manipulation; /* бе таъхири 300ms ва бе zoom бо ду ангушт-зарба */
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Матни интерфейс мисли барнома интихоб намешавад; майдонҳои ворид ва матни китоб — мешавад */
+  body,
+  button,
+  a,
+  nav,
+  img {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+  input,
+  textarea,
+  select,
+  [contenteditable="true"],
+  .epub-container,
+  .textLayer,
+  .ml-selectable,
+  .ml-selectable * {
+    -webkit-user-select: text;
+    user-select: text;
+    -webkit-touch-callout: default;
+  }
+
+  img {
+    -webkit-user-drag: none;
+  }
+
+  /* Скроллбарҳо мисли барнома пинҳон */
+  * {
+    scrollbar-width: none;
+  }
+  *::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Ҷавоби зарба ба тугмаҳо */
+  button,
+  a,
+  [role="button"] {
+    transition:
+      opacity 0.15s ease,
+      transform 0.15s ease;
+  }
+  button:active:not(:disabled),
+  a:active,
+  [role="button"]:active {
+    opacity: 0.7;
+  }
+
+  /* Менюи поён аз "чубчаи" iPhone / Android боло меистад */
+  nav.fixed.bottom-0 {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+/* ---------- Pull-to-refresh-и дарунсохт ---------- */
+.ml-ptr {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  z-index: 9999;
+  width: 40px;
+  height: 40px;
+  margin-left: -20px;
+  margin-top: calc(env(safe-area-inset-top) - 48px);
+  border-radius: 9999px;
+  background: #1e1b4b;
+  box-shadow:
+    0 4px 14px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(167, 139, 250, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(0) scale(0.6);
+  will-change: transform, opacity;
+}
+.ml-ptr--animate {
+  transition:
+    transform 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.2),
+    opacity 0.25s ease;
+}
+.ml-ptr svg {
+  width: 24px;
+  height: 24px;
+  color: #a78bfa; /* purple-400 */
+}
+.ml-ptr__arc {
+  transform-origin: 50% 50%;
+}
+.ml-ptr--ready svg {
+  color: #c4b5fd;
+}
+.ml-ptr--refreshing svg {
+  animation: ml-ptr-spin 0.8s linear infinite;
+}
+.ml-ptr--refreshing .ml-ptr__arrow {
+  display: none;
+}
+.ml-ptr--done .ml-ptr__arrow {
+  display: none;
+}
+@keyframes ml-ptr-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

@@ -3206,8 +3206,8 @@ const jt = Wo(Yte),
     (E.useEffect(() => {
       (async () => {
         try {
-          const M = await one();
-          m(M);
+          await one();
+          m(!1);
         } catch {
           m(!1);
         }
@@ -3250,6 +3250,13 @@ const jt = Wo(Yte),
         }
       }
     }, [y, N]);
+    E.useEffect(() => {
+      const j = () => df().then(i).catch(() => {});
+      return (
+        window.addEventListener("ml:refresh", j),
+        () => window.removeEventListener("ml:refresh", j)
+      );
+    }, []);
     E.useEffect(() => {
       if (!p) return;
       const j = (X) => {
@@ -62797,7 +62804,7 @@ function Qce() {
     ],
   });
 }
-const Zce = new nV(),
+const Zce = (window.__mlQueryClient = new nV()),
   Jce = async () => {
     if (window.Telegram && window.Telegram.WebApp) {
       const n = window.Telegram.WebApp;
