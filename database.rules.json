@@ -1,0 +1,41 @@
+{
+  "rules": {
+    // Админҳо: дар Firebase Console > Realtime Database дастӣ илова кунед:
+    //   Admins/<UID-и шумо> = true
+    // Худи ин рӯйхатро аз сайт ҳеҷ кас тағйир дода наметавонад.
+    "Admins": {
+      ".read": "auth != null",
+      ".write": false
+    },
+
+    "Books": {
+      ".read": true,
+      "$bookId": {
+        // Иваз кардан, илова ва нест кардани китоб:
+        //  - админ ҳама китобҳоро;
+        //  - фурӯшанда танҳо китобҳои худро (userId / sellerId = UID-и ӯ).
+        ".write": "auth != null && (root.child('Admins').child(auth.uid).val() === true || data.child('userId').val() === auth.uid || data.child('sellerId').val() === auth.uid || (!data.exists() && (newData.child('userId').val() === auth.uid || newData.child('sellerId').val() === auth.uid)))",
+
+        // Ҳисобкунакҳо, ки худи сайт барои ҳар корбар (ҳатто бе воридшавӣ) навсозӣ мекунад
+        "readers":   { ".write": true, ".validate": "newData.isNumber() && newData.val() >= 0" },
+        "liked":     { ".write": true, ".validate": "newData.isNumber() && newData.val() >= 0" },
+        "downloads": { ".write": true, ".validate": "newData.isNumber() && newData.val() >= 0" },
+        "numSale":   { ".write": true, ".validate": "newData.isNumber() && newData.val() >= 0" }
+      }
+    },
+
+    "Sellers": {
+      ".read": true,
+      "$uid": {
+        ".write": "auth != null && (auth.uid === $uid || root.child('Admins').child(auth.uid).val() === true)"
+      }
+    },
+
+    // Корбарони Telegram бе Firebase Auth кор мекунанд, бинобар ин ин қисмҳо
+    // ҳоло кушода мемонанд, то сайт нашиканад.
+    "Users":         { ".read": true, ".write": true },
+    "Orders":        { ".read": true, ".write": true },
+    "Reviews":       { ".read": true, ".write": true },
+    "Notifications": { ".read": true, ".write": true }
+  }
+}
